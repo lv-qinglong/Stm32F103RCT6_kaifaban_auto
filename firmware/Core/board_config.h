@@ -11,9 +11,8 @@
  *   WK_UP PA0  active-high (external pull-down, press -> 3V3)
  *   KEY0  PC1  active-low  (external pull-up, press -> GND)
  *   KEY1  PC13 active-low  (external pull-up, press -> GND)
- *   OLED SPI header:
- *     SDI/MOSI PB15, SCL/SCK PB13, CS PB12, DC/A0 PC6
- *     RST tied to NRST on many boards; we also drive PC7 as soft-RST
+ *   0.96" OLED (SSD1306, 4-pin I2C):
+ *     SCL=PB6, SDA=PB7, addr 0x3C (0x78). VCC=3.3V
  *   USART1 PA9(TX)/PA10(RX) via CH340 @ 115200
  *   LSE 32.768 kHz for RTC
  *
@@ -44,17 +43,12 @@ extern uint32_t SystemCoreClock;
 #define KEY1_PIN                13U
 #define KEY1_ACTIVE_HIGH        0
 
-#define OLED_SPI                SPI2
-#define OLED_CS_PORT            GPIOB
-#define OLED_CS_PIN             12U
-#define OLED_DC_PORT            GPIOC
-#define OLED_DC_PIN             6U
-#define OLED_RST_PORT           GPIOC
-#define OLED_RST_PIN            7U
-#define OLED_SCK_PORT           GPIOB
-#define OLED_SCK_PIN            13U
-#define OLED_MOSI_PORT          GPIOB
-#define OLED_MOSI_PIN           15U
+/* 0.96" SSD1306 I2C OLED */
+#define OLED_I2C_SCL_PORT       GPIOB
+#define OLED_I2C_SCL_PIN        6U
+#define OLED_I2C_SDA_PORT       GPIOB
+#define OLED_I2C_SDA_PIN        7U
+#define OLED_I2C_ADDR           0x78U /* 0x3C<<1; alternate modules use 0x7A */
 
 #define DHT11_PORT              GPIOA
 #define DHT11_PIN               1U
@@ -82,6 +76,6 @@ extern uint32_t SystemCoreClock;
 
 #define CONFIG_FLASH_ADDR       0x0803F800UL
 #define CONFIG_MAGIC            0x434E5354UL /* 'CNST' */
-#define APP_VERSION_STR         "v1.0.0"
+#define APP_VERSION_STR         "v1.1.0"
 
 #endif

@@ -5,91 +5,171 @@
 #include "font.h"
 #include <string.h>
 
+/*
+ * 0.96" SSD1306 OLED — I2C interface (4-pin: GND/VCC/SCL/SDA)
+ * Default wiring: SCL=PB6, SDA=PB7, addr 0x3C (8-bit 0x78)
+ * Soft-I2C so it works even if hardware I2C1 is busy/misconfigured.
+ */
+
 #define OLED_WIDTH  128
 #define OLED_HEIGHT 64
+#define OLED_PAGES  8
+
+#ifndef OLED_COL_OFFSET
+#define OLED_COL_OFFSET 0 /* set 2 for some SH1106 modules */
+#endif
 
 static uint8_t s_fb[OLED_WIDTH * OLED_HEIGHT / 8];
+static uint8_t s_i2c_addr = OLED_I2C_ADDR;
 
-static void oled_cs(int level)
+/* ---- Soft I2C bit-bang ---- */
+
+static void i2c_scl(int v)
 {
-    GPIO_WritePin(OLED_CS_PORT, OLED_CS_PIN, level);
+    GPIO_WritePin(OLED_I2C_SCL_PORT, OLED_I2C_SCL_PIN, v);
 }
 
-static void oled_dc(int level)
+static void i2c_sda(int v)
 {
-    GPIO_WritePin(OLED_DC_PORT, OLED_DC_PIN, level);
+    GPIO_WritePin(OLED_I2C_SDA_PORT, OLED_I2C_SDA_PIN, v);
 }
 
-static void oled_rst(int level)
+static void i2c_delay(void)
 {
-    GPIO_WritePin(OLED_RST_PORT, OLED_RST_PIN, level);
+    Delay_us(2);
 }
 
-static uint8_t spi_txrx(uint8_t data)
+static void i2c_start(void)
 {
-    while ((OLED_SPI->SR & SPI_SR_TXE) == 0) {
+    i2c_sda(1);
+    i2c_scl(1);
+    i2c_delay();
+    i2c_sda(0);
+    i2c_delay();
+    i2c_scl(0);
+    i2c_delay();
+}
+
+static void i2c_stop(void)
+{
+    i2c_sda(0);
+    i2c_scl(0);
+    i2c_delay();
+    i2c_scl(1);
+    i2c_delay();
+    i2c_sda(1);
+    i2c_delay();
+}
+
+static int i2c_write_byte(uint8_t byte)
+{
+    for (int i = 0; i < 8; i++) {
+        i2c_sda((byte & 0x80) ? 1 : 0);
+        i2c_delay();
+        i2c_scl(1);
+        i2c_delay();
+        i2c_scl(0);
+        byte <<= 1;
     }
-    *((__IO uint8_t *)&OLED_SPI->DR) = data;
-    while ((OLED_SPI->SR & SPI_SR_RXNE) == 0) {
+    /* ACK: release SDA, read */
+    i2c_sda(1);
+    GPIO_ConfigPin(OLED_I2C_SDA_PORT, OLED_I2C_SDA_PIN, GPIO_MODE_IN_FLOATING);
+    i2c_delay();
+    i2c_scl(1);
+    i2c_delay();
+    int ack = !GPIO_ReadPin(OLED_I2C_SDA_PORT, OLED_I2C_SDA_PIN);
+    i2c_scl(0);
+    GPIO_ConfigPin(OLED_I2C_SDA_PORT, OLED_I2C_SDA_PIN, GPIO_MODE_OUT_OD_50MHZ);
+    i2c_sda(1);
+    return ack;
+}
+
+static int i2c_send(uint8_t ctrl, const uint8_t *data, uint16_t len)
+{
+    i2c_start();
+    if (!i2c_write_byte(s_i2c_addr)) {
+        i2c_stop();
+        return -1;
     }
-    return *((__IO uint8_t *)&OLED_SPI->DR);
+    if (!i2c_write_byte(ctrl)) {
+        i2c_stop();
+        return -1;
+    }
+    for (uint16_t i = 0; i < len; i++) {
+        if (!i2c_write_byte(data[i])) {
+            i2c_stop();
+            return -1;
+        }
+    }
+    i2c_stop();
+    return 0;
 }
 
 static void oled_write_cmd(uint8_t cmd)
 {
-    oled_dc(0);
-    oled_cs(0);
-    spi_txrx(cmd);
-    oled_cs(1);
+    i2c_send(0x00, &cmd, 1);
+}
+
+static void oled_write_cmd2(uint8_t c1, uint8_t c2)
+{
+    uint8_t buf[2] = {c1, c2};
+    i2c_send(0x00, buf, 2);
 }
 
 static void oled_write_data(const uint8_t *data, uint16_t len)
 {
-    oled_dc(1);
-    oled_cs(0);
-    for (uint16_t i = 0; i < len; i++) {
-        spi_txrx(data[i]);
+    /* Chunk to keep soft-I2C transfers reasonable */
+    while (len > 0) {
+        uint16_t n = (len > 16) ? 16 : len;
+        i2c_send(0x40, data, n);
+        data += n;
+        len = (uint16_t)(len - n);
     }
-    oled_cs(1);
+}
+
+static int i2c_probe(uint8_t addr)
+{
+    i2c_start();
+    int ack = i2c_write_byte(addr);
+    i2c_stop();
+    return ack;
 }
 
 void OLED_Init(void)
 {
-    RCC->APB1ENR |= RCC_APB1ENR_SPI2EN;
+    /* Open-drain outputs with external module pull-ups */
+    GPIO_ConfigPin(OLED_I2C_SCL_PORT, OLED_I2C_SCL_PIN, GPIO_MODE_OUT_OD_50MHZ);
+    GPIO_ConfigPin(OLED_I2C_SDA_PORT, OLED_I2C_SDA_PIN, GPIO_MODE_OUT_OD_50MHZ);
+    i2c_scl(1);
+    i2c_sda(1);
+    Delay_ms(100); /* panel power settle */
 
-    GPIO_ConfigPin(OLED_CS_PORT, OLED_CS_PIN, GPIO_MODE_OUT_PP_50MHZ);
-    GPIO_ConfigPin(OLED_DC_PORT, OLED_DC_PIN, GPIO_MODE_OUT_PP_50MHZ);
-    GPIO_ConfigPin(OLED_RST_PORT, OLED_RST_PIN, GPIO_MODE_OUT_PP_50MHZ);
-    GPIO_ConfigPin(OLED_SCK_PORT, OLED_SCK_PIN, GPIO_MODE_AF_PP_50MHZ);
-    GPIO_ConfigPin(OLED_MOSI_PORT, OLED_MOSI_PIN, GPIO_MODE_AF_PP_50MHZ);
-    oled_cs(1);
-    oled_dc(1);
+    /* Probe common 7-bit addresses 0x3C / 0x3D */
+    if (i2c_probe(0x78)) {
+        s_i2c_addr = 0x78;
+    } else if (i2c_probe(0x7A)) {
+        s_i2c_addr = 0x7A;
+    } else {
+        s_i2c_addr = OLED_I2C_ADDR; /* still try default commands */
+    }
 
-    /* Hardware SPI2 master, mode 0, div4 => 9 MHz @ PCLK1=36MHz */
-    OLED_SPI->CR1 = SPI_CR1_MSTR | SPI_CR1_SSI | SPI_CR1_SSM | SPI_CR1_BR_DIV4;
-    OLED_SPI->CR1 |= SPI_CR1_SPE;
-
-    oled_rst(0);
+    oled_write_cmd(0xAE);             /* display off */
+    oled_write_cmd2(0xD5, 0x80);      /* clock */
+    oled_write_cmd2(0xA8, 0x3F);      /* multiplex 1/64 */
+    oled_write_cmd2(0xD3, 0x00);      /* display offset */
+    oled_write_cmd(0x40);             /* start line 0 */
+    oled_write_cmd2(0x8D, 0x14);      /* charge pump on */
+    oled_write_cmd2(0x20, 0x02);      /* page addressing (most compatible) */
+    oled_write_cmd(0xA1);             /* seg remap */
+    oled_write_cmd(0xC8);             /* COM scan remap */
+    oled_write_cmd2(0xDA, 0x12);      /* COM pins */
+    oled_write_cmd2(0x81, 0xCF);      /* contrast */
+    oled_write_cmd2(0xD9, 0xF1);      /* precharge */
+    oled_write_cmd2(0xDB, 0x40);      /* VCOMH */
+    oled_write_cmd(0xA4);             /* resume RAM */
+    oled_write_cmd(0xA6);             /* normal (not inverted) */
+    oled_write_cmd(0xAF);             /* display on */
     Delay_ms(10);
-    oled_rst(1);
-    Delay_ms(10);
-
-    oled_write_cmd(0xAE);
-    oled_write_cmd(0xD5); oled_write_cmd(0x80);
-    oled_write_cmd(0xA8); oled_write_cmd(0x3F);
-    oled_write_cmd(0xD3); oled_write_cmd(0x00);
-    oled_write_cmd(0x40);
-    oled_write_cmd(0x8D); oled_write_cmd(0x14);
-    oled_write_cmd(0x20); oled_write_cmd(0x00); /* horizontal addressing */
-    oled_write_cmd(0xA1);
-    oled_write_cmd(0xC8);
-    oled_write_cmd(0xDA); oled_write_cmd(0x12);
-    oled_write_cmd(0x81); oled_write_cmd(0xCF);
-    oled_write_cmd(0xD9); oled_write_cmd(0xF1);
-    oled_write_cmd(0xDB); oled_write_cmd(0x40);
-    oled_write_cmd(0xA4);
-    oled_write_cmd(0xA6);
-    oled_write_cmd(0xAF);
 
     OLED_Clear();
     OLED_Refresh();
@@ -102,9 +182,12 @@ void OLED_Clear(void)
 
 void OLED_Refresh(void)
 {
-    oled_write_cmd(0x21); oled_write_cmd(0); oled_write_cmd(127);
-    oled_write_cmd(0x22); oled_write_cmd(0); oled_write_cmd(7);
-    oled_write_data(s_fb, sizeof(s_fb));
+    for (uint8_t page = 0; page < OLED_PAGES; page++) {
+        oled_write_cmd((uint8_t)(0xB0 + page));
+        oled_write_cmd((uint8_t)(0x00 + (OLED_COL_OFFSET & 0x0F)));
+        oled_write_cmd((uint8_t)(0x10 + ((OLED_COL_OFFSET >> 4) & 0x0F)));
+        oled_write_data(&s_fb[page * OLED_WIDTH], OLED_WIDTH);
+    }
 }
 
 void OLED_SetPixel(int x, int y, int on)
@@ -156,14 +239,12 @@ static void draw_bitmap_vertical(int x, int y, const uint8_t *bmp, int w, int h,
 {
     for (int row = 0; row < h; row++) {
         for (int col = 0; col < w; col++) {
-            int byte_index;
-            int bit;
             int on;
             if (w == 8) {
                 on = (bmp[row] & (0x80 >> col)) ? 1 : 0;
             } else {
-                byte_index = row * 2 + (col / 8);
-                bit = 0x80 >> (col & 7);
+                int byte_index = row * 2 + (col / 8);
+                int bit = 0x80 >> (col & 7);
                 on = (bmp[byte_index] & bit) ? 1 : 0;
             }
             if (inv) {
@@ -171,6 +252,8 @@ static void draw_bitmap_vertical(int x, int y, const uint8_t *bmp, int w, int h,
             }
             if (on) {
                 OLED_SetPixel(x + col, y + row, 1);
+            } else if (inv) {
+                OLED_SetPixel(x + col, y + row, 0);
             }
         }
     }
@@ -178,6 +261,9 @@ static void draw_bitmap_vertical(int x, int y, const uint8_t *bmp, int w, int h,
 
 void OLED_DrawChar8x16(int x, int y, char c, int inv)
 {
+    if (inv) {
+        OLED_FillRect(x, y, 8, 16, 1);
+    }
     draw_bitmap_vertical(x, y, Font_GetAscii8x16(c), 8, 16, inv);
 }
 
@@ -207,6 +293,9 @@ int OLED_DrawUtf8(int x, int y, const char *utf8, int inv)
             x += 8;
         } else {
             const uint8_t *bmp = Font_GetZh16x16(cp);
+            if (inv) {
+                OLED_FillRect(x, y, 16, 16, 1);
+            }
             if (bmp) {
                 draw_bitmap_vertical(x, y, bmp, 16, 16, inv);
             } else {
@@ -248,8 +337,7 @@ void OLED_DrawUtf8Centered(int y, const char *utf8, int inv)
 
 void OLED_SetContrast(uint8_t contrast)
 {
-    oled_write_cmd(0x81);
-    oled_write_cmd(contrast);
+    oled_write_cmd2(0x81, contrast);
 }
 
 void OLED_DisplayOn(int on)

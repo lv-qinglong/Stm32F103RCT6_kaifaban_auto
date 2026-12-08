@@ -23,22 +23,27 @@ static uint8_t month_days(uint16_t y, uint8_t m)
     return s_mdays[m - 1];
 }
 
-static void wait_rtoff(void)
+static int wait_rtoff(void)
 {
+    uint32_t t = 0;
     while ((RTC->CRL & RTC_CRL_RTOFF) == 0) {
+        if (++t > 2000000UL) {
+            return -1;
+        }
     }
+    return 0;
 }
 
 static void rtc_enter_cfg(void)
 {
-    wait_rtoff();
+    (void)wait_rtoff();
     RTC->CRL |= RTC_CRL_CNF;
 }
 
 static void rtc_exit_cfg(void)
 {
     RTC->CRL &= (uint16_t)~RTC_CRL_CNF;
-    wait_rtoff();
+    (void)wait_rtoff();
 }
 
 static uint32_t rtc_get_cnt(void)
@@ -113,38 +118,47 @@ static uint32_t dt_to_counter(const RtcDateTime *dt)
            dt->sec;
 }
 
+static void rtc_select_clock(void)
+{
+    uint32_t t;
+
+    /* Prefer LSE; fall back to LSI so boot never hangs. */
+    RCC->BDCR |= RCC_BDCR_LSEON;
+    t = 0;
+    while (((RCC->BDCR & RCC_BDCR_LSERDY) == 0) && (t++ < 1000000U)) {
+    }
+
+    if (RCC->BDCR & RCC_BDCR_LSERDY) {
+        RCC->BDCR = (RCC->BDCR & ~(0x3U << 8)) | RCC_BDCR_RTCSEL_LSE | RCC_BDCR_RTCEN;
+        rtc_enter_cfg();
+        RTC->PRLH = 0;
+        RTC->PRLL = 32767;
+        rtc_exit_cfg();
+        return;
+    }
+
+    RCC->CSR |= RCC_CSR_LSION;
+    t = 0;
+    while (((RCC->CSR & RCC_CSR_LSIRDY) == 0) && (t++ < 200000U)) {
+    }
+    RCC->BDCR = (RCC->BDCR & ~(0x3U << 8)) | RCC_BDCR_RTCSEL_LSI | RCC_BDCR_RTCEN;
+    rtc_enter_cfg();
+    RTC->PRLH = 0;
+    RTC->PRLL = 39999;
+    rtc_exit_cfg();
+}
+
 void RTC_Time_Init(void)
 {
+    uint32_t t;
+
     RCC->APB1ENR |= RCC_APB1ENR_PWREN | RCC_APB1ENR_BKPEN;
     PWR->CR |= PWR_CR_DBP;
 
     if (BKP->DR1 != BKP_MAGIC) {
-        /* First boot: try LSE, fallback LSI */
         RCC->BDCR |= RCC_BDCR_BDRST;
         RCC->BDCR &= ~RCC_BDCR_BDRST;
-
-        RCC->BDCR |= RCC_BDCR_LSEON;
-        uint32_t t = 0;
-        while (((RCC->BDCR & RCC_BDCR_LSERDY) == 0) && (t++ < 400000U)) {
-        }
-
-        if (RCC->BDCR & RCC_BDCR_LSERDY) {
-            RCC->BDCR = (RCC->BDCR & ~(0x3U << 8)) | RCC_BDCR_RTCSEL_LSE | RCC_BDCR_RTCEN;
-            rtc_enter_cfg();
-            RTC->PRLH = 0;
-            RTC->PRLL = 32767; /* 1 Hz */
-            rtc_exit_cfg();
-        } else {
-            RCC->CSR |= RCC_CSR_LSION;
-            t = 0;
-            while (((RCC->CSR & RCC_CSR_LSIRDY) == 0) && (t++ < 100000U)) {
-            }
-            RCC->BDCR = (RCC->BDCR & ~(0x3U << 8)) | RCC_BDCR_RTCSEL_LSI | RCC_BDCR_RTCEN;
-            rtc_enter_cfg();
-            RTC->PRLH = 0;
-            RTC->PRLL = 39999; /* ~40kHz LSI -> ~1Hz */
-            rtc_exit_cfg();
-        }
+        rtc_select_clock();
 
         RtcDateTime dt = {
             .year = 2026, .month = 3, .day = 24,
@@ -153,13 +167,20 @@ void RTC_Time_Init(void)
         rtc_set_cnt(dt_to_counter(&dt));
         BKP->DR1 = BKP_MAGIC;
     } else {
-        /* Ensure RTC clock remains enabled after reset */
         if ((RCC->BDCR & RCC_BDCR_RTCEN) == 0) {
             RCC->BDCR |= RCC_BDCR_RTCEN;
         }
-        /* Wait sync */
+        /* If RTC clock source missing, re-init instead of infinite wait */
         RTC->CRL &= (uint16_t)~RTC_CRL_RSF;
+        t = 0;
         while ((RTC->CRL & RTC_CRL_RSF) == 0) {
+            if (++t > 2000000UL) {
+                RCC->BDCR |= RCC_BDCR_BDRST;
+                RCC->BDCR &= ~RCC_BDCR_BDRST;
+                rtc_select_clock();
+                BKP->DR1 = BKP_MAGIC;
+                break;
+            }
         }
     }
 }

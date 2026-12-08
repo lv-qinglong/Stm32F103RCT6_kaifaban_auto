@@ -6,12 +6,25 @@
 
 - 用户 LED ×2（PA8、PD2）
 - 按键 WK_UP / KEY0 / KEY1（PA0、PC1、PC13）
-- OLED/TFT SPI 座（PB12/13/15 + PC6/PC7）
-- CH340 串口、LSE 32.768kHz、可选 W25Q 闪存
+- 按键 / LED / 串口 / LSE
+- 外接 0.96 寸 I2C OLED、DHT11
 
 若你的板子丝印或走线不同，请对照原理图修改：
 
 `firmware/Core/board_config.h`
+
+## 0.96 寸 OLED（I2C，默认）
+
+| OLED | 开发板 |
+|------|--------|
+| GND | GND |
+| VCC | **3.3V** |
+| SCL | **PB6** |
+| SDA | **PB7** |
+
+- 驱动：SSD1306，软件 I2C
+- 地址：自动探测 `0x3C` / `0x3D`（发送字节 `0x78` / `0x7A`）
+- 若画面左右偏移约 2 像素，在 `oled.c` 把 `OLED_COL_OFFSET` 改为 `2`（部分 SH1106）
 
 ## DHT11 接线（板外模块）
 
@@ -22,11 +35,6 @@
 | DATA | **PA1** |
 
 采样周期默认 2 秒（DHT11 规格要求间隔 ≥1s）。
-
-## OLED
-
-默认按 **SSD1306 128×64 SPI** 驱动。  
-若你的屏是 I2C 四线模块，需要改驱动与引脚（常见 I2C：PB6/PB7）。
 
 ## 配置存储
 

@@ -33,17 +33,21 @@ int main(void)
     GPIO_EnableClocks();
     Delay_Init();
     LED_Init();
+    /* Bring OLED up first so a hang later still leaves a splash on screen */
+    OLED_Init();
+    LED_Set(LED_ID_0, 1);
+    boot_splash();
+
     Key_Init();
     USART_Init();
     Storage_Init();
     RTC_Time_Init();
-    OLED_Init();
     DHT11_Init();
 
     USART_Printf("\nComfortNest %s\n", APP_VERSION_STR);
-    USART_Printf("Clock=%lu Hz\n", (unsigned long)SystemCoreClock);
+    USART_Printf("Clock=%lu Hz OLED=I2C PB6/PB7 addr=0x%02X\n",
+                 (unsigned long)SystemCoreClock, (unsigned)OLED_I2C_ADDR);
 
-    boot_splash();
     UI_Init();
     UI_WakeScreen(millis());
 
