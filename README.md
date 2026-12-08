@@ -39,7 +39,7 @@ make clean && make
 | WK_UP | PA0 | 高电平有效，翻页/回主页 |
 | KEY0 | PC1 | 低电平有效，确认/加一 |
 | KEY1 | PC13 | 低电平有效，切换项/减一/长按静音 |
-| 0.96" OLED I2C | **PB6=SCL, PB7=SDA** | 四针 SSD1306，地址 0x3C |
+| 0.96" OLED SPI | SCL=**PB8**, SDI=**PB9**, A0=**PB12**, CS=**PB13** | 七针；RESET 可悬空 |
 | DHT11 | PA1 | 需外接 DATA→PA1，VCC=3.3V |
 | USART1 | PA9/PA10 | 115200 调试日志 |
 | RTC | LSE 32.768kHz | 掉电保持（有 VBAT 时） |

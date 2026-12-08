@@ -45,8 +45,8 @@ int main(void)
     DHT11_Init();
 
     USART_Printf("\nComfortNest %s\n", APP_VERSION_STR);
-    USART_Printf("Clock=%lu Hz OLED=I2C PB6/PB7 addr=0x%02X\n",
-                 (unsigned long)SystemCoreClock, (unsigned)OLED_I2C_ADDR);
+    USART_Printf("Clock=%lu Hz OLED=SPI SCL=PB8 SDI=PB9 A0=PB12 CS=PB13\n",
+                 (unsigned long)SystemCoreClock);
 
     UI_Init();
     UI_WakeScreen(millis());
