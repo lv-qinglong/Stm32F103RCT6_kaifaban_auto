@@ -11,7 +11,7 @@
  * 2 VCC 3.3V
  * 3 SCL  -> PB8
  * 4 SDI  -> PB9
- * 5 RES  -> not connected (power-on reset)
+ * 5 RES  -> PB14 (required for reliable bring-up)
  * 6 A0   -> PB12 (DC)
  * 7 CS   -> PB13
  */
@@ -34,6 +34,11 @@ static void oled_cs(int level)
 static void oled_dc(int level)
 {
     GPIO_WritePin(OLED_DC_PORT, OLED_DC_PIN, level);
+}
+
+static void oled_rst(int level)
+{
+    GPIO_WritePin(OLED_RST_PORT, OLED_RST_PIN, level);
 }
 
 static void oled_scl(int level)
@@ -101,13 +106,19 @@ void OLED_Init(void)
     GPIO_ConfigPin(OLED_SDI_PORT, OLED_SDI_PIN, GPIO_MODE_OUT_PP_50MHZ);
     GPIO_ConfigPin(OLED_DC_PORT, OLED_DC_PIN, GPIO_MODE_OUT_PP_50MHZ);
     GPIO_ConfigPin(OLED_CS_PORT, OLED_CS_PIN, GPIO_MODE_OUT_PP_50MHZ);
+    GPIO_ConfigPin(OLED_RST_PORT, OLED_RST_PIN, GPIO_MODE_OUT_PP_50MHZ);
 
     oled_cs(1);
     oled_dc(1);
     oled_scl(0);
     oled_sda(1);
+    oled_rst(1);
 
-    /* RES pin is floating on this wiring; wait for panel power settle */
+    /* Hardware reset pulse — critical when RES was previously floating */
+    Delay_ms(20);
+    oled_rst(0);
+    Delay_ms(20);
+    oled_rst(1);
     Delay_ms(100);
 
     oled_write_cmd(0xAE);

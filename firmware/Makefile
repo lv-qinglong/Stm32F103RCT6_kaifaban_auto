@@ -50,9 +50,32 @@ OBJECTS += $(addprefix $(BUILD)/,$(notdir $(ASM_SOURCES:.s=.o)))
 vpath %.c Core Drivers App Fonts
 vpath %.s Startup
 
-.PHONY: all clean hex bin size
+TEST_SOURCES = \
+  Core/system_stm32f103.c \
+  Core/syscalls.c \
+  Drivers/delay.c \
+  Drivers/gpio_util.c \
+  Drivers/led.c \
+  Drivers/usart.c \
+  Drivers/oled.c \
+  Fonts/font.c \
+  Fonts/font8x16_ascii.c \
+  Fonts/font16x16_zh.c \
+  App/oled_test_main.c
+
+TEST_OBJECTS = $(addprefix $(BUILD)/test_,$(notdir $(TEST_SOURCES:.c=.o)))
+TEST_OBJECTS += $(BUILD)/startup_stm32f103xb.o
+
+.PHONY: all clean hex bin size oled_test
 
 all: $(BUILD)/$(TARGET).elf hex size
+
+oled_test: $(BUILD)/oled_test.elf
+	$(OBJCOPY) -O ihex $< $(BUILD)/oled_test.hex
+	$(OBJCOPY) -O binary $< $(BUILD)/oled_test.bin
+	$(SIZE) --format=berkeley $<
+	cp $(BUILD)/oled_test.hex ../release/oled_test.hex
+	cp $(BUILD)/oled_test.bin ../release/oled_test.bin
 
 $(BUILD):
 	mkdir -p $(BUILD)
@@ -60,11 +83,17 @@ $(BUILD):
 $(BUILD)/%.o: %.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 
+$(BUILD)/test_%.o: %.c | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+
 $(BUILD)/%.o: %.s | $(BUILD)
 	$(AS) $(ASFLAGS) -c $< -o $@
 
 $(BUILD)/$(TARGET).elf: $(OBJECTS)
 	$(CC) $(OBJECTS) $(LDFLAGS) -o $@
+
+$(BUILD)/oled_test.elf: $(TEST_OBJECTS)
+	$(CC) $(TEST_OBJECTS) $(LDFLAGS) -o $@
 
 hex: $(BUILD)/$(TARGET).elf
 	$(OBJCOPY) -O ihex $< $(BUILD)/$(TARGET).hex

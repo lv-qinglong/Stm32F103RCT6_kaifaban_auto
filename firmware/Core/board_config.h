@@ -15,7 +15,7 @@
  *     1 GND, 2 VCC 3.3V
  *     3 SCL -> PB8
  *     4 SDI -> PB9
- *     5 RESET (not connected)
+ *     5 RESET -> PB14  (strongly recommended; floating RES often looks "dead")
  *     6 A0  -> PB12
  *     7 CS  -> PB13
  *   USART1 PA9(TX)/PA10(RX) via CH340 @ 115200
@@ -57,6 +57,8 @@ extern uint32_t SystemCoreClock;
 #define OLED_DC_PIN             12U  /* pin6 A0 */
 #define OLED_CS_PORT            GPIOB
 #define OLED_CS_PIN             13U  /* pin7 CS */
+#define OLED_RST_PORT           GPIOB
+#define OLED_RST_PIN            14U  /* pin5 RESET — connect this */
 
 #define DHT11_PORT              GPIOA
 #define DHT11_PIN               1U
@@ -84,6 +86,6 @@ extern uint32_t SystemCoreClock;
 
 #define CONFIG_FLASH_ADDR       0x0803F800UL
 #define CONFIG_MAGIC            0x434E5354UL /* 'CNST' */
-#define APP_VERSION_STR         "v1.2.0"
+#define APP_VERSION_STR         "v1.2.1"
 
 #endif
