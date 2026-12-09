@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="540" viewBox="0 0 760 540">
+  <rect width="760" height="540" fill="#f4f1ea"/>
+  <text x="36" y="36" font-family="Georgia,serif" font-size="22" fill="#1a1a1a">限位块 PN0045-51020321-026</text>
+  <text x="36" y="60" font-family="Segoe UI,Arial" font-size="13" fill="#444">俯视示意（厚度 7mm）· 右端 R18.2 内凹 · 包络约 18.5×24.8×7</text>
+  <g transform="translate(120,280) scale(12,-12)">
+    <!-- stock dashed -->
+    <rect x="-1.5" y="-14" width="22" height="28" fill="none" stroke="#999" stroke-width="0.08" stroke-dasharray="0.4 0.25"/>
+    <!-- part body approximate -->
+    <path d="M0,10.4
+      A2,2 0 0 0 2,12.4
+      L18.075,12.4
+      A0.5,0.5 0 0 0 18.461,11.582
+      A18.2,18.2 0 0 0 18.461,-11.582
+      A0.5,0.5 0 0 0 18.075,-12.4
+      L2,-12.4
+      A2,2 0 0 0 0,-10.4
+      Z" fill="#9ec5ab" stroke="#1b4332" stroke-width="0.12"/>
+    <!-- concave center mark -->
+    <circle cx="32.5" cy="0" r="0.15" fill="#1b4332"/>
+    <path d="M32.5,0 L18.5,0" stroke="#1b4332" stroke-width="0.06" stroke-dasharray="0.3 0.2"/>
+    <!-- D8 step -->
+    <circle cx="16.95" cy="0" r="4" fill="none" stroke="#bc4749" stroke-width="0.14"/>
+    <!-- holes -->
+    <circle cx="7.5" cy="6" r="2.15" fill="#f2e8cf" stroke="#9c6644" stroke-width="0.1"/>
+    <circle cx="7.5" cy="6" r="1.1" fill="#fff" stroke="#9c6644" stroke-width="0.1"/>
+    <circle cx="7.5" cy="-6" r="2.15" fill="#f2e8cf" stroke="#9c6644" stroke-width="0.1"/>
+    <circle cx="7.5" cy="-6" r="1.1" fill="#fff" stroke="#9c6644" stroke-width="0.1"/>
+  </g>
+  <g font-family="Segoe UI,Arial" font-size="14" fill="#222">
+    <text x="36" y="470">绿色：零件外形（左 R2，侧边，R0.5，右 R18.2 内凹）</text>
+    <text x="36" y="492">棕圆：Ø2.2 通孔 + Ø4.3×3 锪平　红圆：底面 Ø8×2 台阶（与弧相贯）</text>
+    <text x="36" y="514">虚线框：推荐毛坯 22×28×9　机床：德阳 EV850　编程：MasterCam 9.0</text>
+  </g>
+</svg>
