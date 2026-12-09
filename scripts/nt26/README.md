@@ -6,7 +6,7 @@
 
 文件：[`tcp_fixed_ip_send.lua`](./tcp_fixed_ip_send.lua)
 
-1. 改脚本顶部 `HOST` / `PORT` / `INTERVAL_MS` / `PAYLOAD`
+1. 改脚本顶部 `HOST` / `PORT` / `INTERVAL_MS` / `PAYLOAD`（当前默认：`223.113.84.142:5820`）
 2. 串口进 AT 模式，流式写入任务 1：
 
 ```text
@@ -41,7 +41,7 @@ AT+SCRIPTCFG=1?
 先配通道（示例）：
 
 ```text
-AT+SOCK=1,"1.2.3.4",5000,0
+AT+SOCK=1,"223.113.84.142",5820,0
 ```
 
 （通道须已在 `AT+DTUTASK` 中设为 SOCK。）脚本用 `rtu.socket_sync(1, data)` 发送。

@@ -14,6 +14,7 @@ local rtu = require("rtu")
 local CHANNEL = 1
 local INTERVAL_MS = 10000
 local PAYLOAD = "hello via sock channel\r\n"
+-- 对应 AT 配置示例：AT+SOCK=1,"223.113.84.142",5820,0
 
 while true do
     local online = rtu.state(CHANNEL)

@@ -12,8 +12,8 @@ local rt = require("rt")
 local tcp = require("tcp")
 
 -- ========= 改这里 =========
-local HOST = "1.2.3.4"       -- 中心站 IP 或域名
-local PORT = 5000            -- 端口
+local HOST = "223.113.84.142"  -- 中心站 IP
+local PORT = 5820              -- 端口
 local INTERVAL_MS = 10000    -- 发送周期（毫秒）
 local PAYLOAD = "hello nt26\r\n"  -- 要发的内容（ASCII）；二进制见文末注释
 -- ==========================
