@@ -265,6 +265,16 @@
 - NT26 负责链路保活与重连，Lua/业务负责规约语义；  
 - 与“无 MCU”方案一致，算力与 RAM 足够支撑最小功能集。
 
+### 4.6 最小 Lua 发包示例（联调用）
+
+仓库脚本（改 `HOST`/`PORT` 即可向固定中心发数据）：
+
+| 文件 | 用途 |
+|------|------|
+| `scripts/nt26/tcp_fixed_ip_send.lua` | `tcp` 模块直连固定 IP:端口（推荐先跑通） |
+| `scripts/nt26/rtu_sock_channel_send.lua` | 走已配置的 `AT+SOCK` 通道 `rtu.socket_sync` |
+| `scripts/nt26/README.md` | `AT+SCRIPTMAIN` / `AT+SCRIPTCFG` 写入步骤 |
+
 ---
 
 ## 5. 软件逻辑与状态机
@@ -549,6 +559,7 @@ LED 限流约 1–2kΩ（视 LED 与 3.3V）。
 | 阶段 | 内容 |
 |------|------|
 | P0 硬件 | 电源、双 485、LED、模组最小系统点亮，UART1 AT 通 |
+| P0.5 链路 | 用 `scripts/nt26/tcp_fixed_ip_send.lua` 向固定 IP:端口发通心跳 |
 | P1 采集 | UART2 读真实/模拟水位计 |
 | P2 上报 | TCP + SL651 最小集：30H/32H/2FH/37H |
 | P3 配置 | 485-B 寄存器 + 远程改参；双卡策略 |
