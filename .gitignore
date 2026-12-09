@@ -1,0 +1,5 @@
+firmware/build/
+*.o
+*.map
+*.swp
+.DS_Store
