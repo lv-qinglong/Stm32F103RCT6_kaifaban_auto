@@ -176,11 +176,11 @@
 
     .frame {
       position: absolute;
-      background: transparent;
+      background: linear-gradient(165deg, #ffffff 0%, #eef4fb 100%);
       border-radius: 5mm;
-      overflow: visible;
-      box-shadow: none;
-      border: none;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(15, 50, 100, 0.22);
+      border: 1.4mm solid #ffffff;
     }
 
     .frame img {
@@ -189,7 +189,8 @@
       object-fit: contain;
       display: block;
       background: transparent;
-      filter: drop-shadow(0 10px 22px rgba(15, 50, 100, 0.28));
+      filter: none;
+      padding: 2mm;
     }
 
     .frame.main {
@@ -198,12 +199,12 @@
       left: 22mm;
       top: 4mm;
       z-index: 3;
-      background: transparent;
+      background: linear-gradient(165deg, #f7fafc 0%, #e8f0f8 100%);
     }
 
     .frame.main img {
       object-fit: contain;
-      padding: 0;
+      padding: 3mm;
       background: transparent;
     }
 
@@ -214,6 +215,7 @@
       top: 48mm;
       z-index: 4;
       transform: rotate(-3deg);
+      background: linear-gradient(165deg, #ffffff 0%, #edf3fa 100%);
     }
 
     .frame.side-b {
@@ -223,22 +225,19 @@
       top: 58mm;
       z-index: 4;
       transform: rotate(4deg);
-      border-color: #e8f1fb;
+      background: linear-gradient(165deg, #ffffff 0%, #edf3fa 100%);
     }
 
     .frame .cap {
       position: absolute;
-      left: 50%;
-      bottom: -1mm;
-      transform: translateX(-50%);
-      padding: 1.2mm 3mm;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 1.4mm 2.5mm;
       font-size: 8pt;
       letter-spacing: 0.1em;
       color: #fff;
-      white-space: nowrap;
-      border-radius: 10px;
-      background: rgba(15,58,120,0.88);
-      box-shadow: 0 4px 10px rgba(15,58,120,0.2);
+      background: linear-gradient(90deg, rgba(15,58,120,0.92), rgba(15,58,120,0.4));
     }
 
     /* Science banner */
@@ -352,21 +351,17 @@
       color: var(--ink);
     }
 
-    .params li .k {
-      color: var(--blue);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
+    .params li .k,
     .params li .v {
-      color: var(--muted);
+      color: var(--ink);
       font-weight: 400;
+      letter-spacing: 0.02em;
     }
 
     .params li .v em {
       font-style: normal;
-      color: var(--blue-deep);
-      font-weight: 700;
+      font-weight: 400;
+      color: inherit;
     }
 
     .highlight-card {
@@ -600,11 +595,11 @@
         <div class="params">
           <h2>产品参数</h2>
           <ul>
-            <li><span class="k">产品型号</span><span class="v"><em>KRS型数字闸位计</em></span></li>
-            <li><span class="k">编码器</span><span class="v"><em>高精度 4096×4096 绝对值磁编码器</em></span></li>
+            <li><span class="k">产品型号</span><span class="v">KRS型数字闸位计</span></li>
+            <li><span class="k">编码器</span><span class="v">高精度 4096×4096 绝对值磁编码器</span></li>
             <li><span class="k">收绳方式</span><span class="v">恒力收绳式（自收揽）</span></li>
             <li><span class="k">出绳方式</span><span class="v">下出绳（数值拉出减小）</span></li>
-            <li><span class="k">量程</span><span class="v"><em>5米、7米、10米、15米可选</em></span></li>
+            <li><span class="k">量程</span><span class="v">5米、7米、10米、15米可选</span></li>
             <li><span class="k">分辨率</span><span class="v">1 mm</span></li>
             <li><span class="k">系统误差</span><span class="v">≤ ±3 mm + 0.1%FS</span></li>
             <li><span class="k">输出接口</span><span class="v">RS485，MODBUS 协议</span></li>
