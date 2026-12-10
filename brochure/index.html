@@ -6,28 +6,27 @@
   <title>KRS型数字闸位计 · 徐州凯瑞杰智能科技有限公司</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #0d1b28;
-      --soft: #456074;
-      --sea: #0a7584;
-      --deep: #04505c;
-      --aqua: #22c5d5;
-      --sun: #f08a3a;
-      --line: #d4e4ea;
-      --paper: #f6fafb;
+      --blue: #1a4f9c;
+      --blue-deep: #0f3a78;
+      --blue-mid: #2563b8;
+      --blue-soft: #6ea4e0;
+      --blue-pale: #d7e8f8;
+      --blue-mist: #ebf3fb;
+      --ink: #1d2a3a;
+      --muted: #4d5d70;
+      --white: #ffffff;
+      --line: #c9daf0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Noto Sans SC", sans-serif;
+      font-family: "Noto Sans SC", "Montserrat", sans-serif;
+      background: #9eb4cb;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 15% 0%, #d7eef2, transparent 42%),
-        radial-gradient(circle at 100% 100%, #f4e0c8, transparent 38%),
-        #c8d5dd;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -35,455 +34,523 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 16px 12px 70px;
+      padding: 16px 12px 72px;
     }
 
     .page {
       width: 210mm;
       height: 297mm;
-      background: var(--paper);
+      background: var(--white);
+      position: relative;
       overflow: hidden;
+      box-shadow: 0 22px 60px rgba(15, 40, 80, 0.35);
+    }
+
+    /* Top white company bar */
+    .topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 22mm;
+      z-index: 5;
       display: flex;
-      flex-direction: column;
-      box-shadow: 0 24px 70px rgba(4, 50, 65, 0.32);
-      position: relative;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10mm;
+      background: linear-gradient(180deg, #ffffff 70%, rgba(255,255,255,0.92));
     }
 
-    .page::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(150deg, rgba(34,197,213,0.07), transparent 40%),
-        linear-gradient(320deg, rgba(240,138,58,0.06), transparent 42%);
-      pointer-events: none;
-      z-index: 0;
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 3.5mm;
     }
 
-    .page > * { position: relative; z-index: 1; }
-
-    /* HERO */
-    .hero {
-      flex: 0 0 98mm;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+    .logo-badge {
+      width: 11mm;
+      height: 11mm;
+      border-radius: 2.5mm;
+      background: linear-gradient(145deg, #2f78d4, #124a96);
       color: #fff;
-      background: linear-gradient(128deg, #032832 0%, #055564 46%, #0b8796 100%);
-      overflow: hidden;
-      position: relative;
+      display: grid;
+      place-items: center;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 8pt;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(18, 74, 150, 0.28);
     }
 
-    .hero::before {
-      content: "";
+    .logo-text .cn {
+      font-size: 12pt;
+      font-weight: 700;
+      color: var(--blue-deep);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    .logo-text .en {
+      margin-top: 0.8mm;
+      font-family: "Montserrat", sans-serif;
+      font-size: 6.5pt;
+      letter-spacing: 0.08em;
+      color: #6d84a0;
+      text-transform: uppercase;
+    }
+
+    .top-tag {
+      font-family: "Montserrat", sans-serif;
+      font-size: 7pt;
+      letter-spacing: 0.18em;
+      color: var(--blue);
+      font-weight: 600;
+      border: 1px solid var(--blue-soft);
+      padding: 1.4mm 3mm;
+      border-radius: 20px;
+      background: rgba(235, 243, 251, 0.85);
+    }
+
+    /* Diagonal blue field */
+    .blue-field {
       position: absolute;
-      width: 130mm;
-      height: 130mm;
-      right: -30mm;
-      top: -28mm;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 65%);
+      top: 0;
+      right: 0;
+      width: 128mm;
+      height: 148mm;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(110, 180, 255, 0.28), transparent 42%),
+        linear-gradient(155deg, #1b5fba 0%, #134992 48%, #0d356f 100%);
+      clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+      z-index: 1;
     }
 
-    .hero::after {
+    .blue-field::before {
       content: "";
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-      background-size: 10mm 10mm;
-      opacity: 0.4;
-      mask-image: linear-gradient(90deg, transparent, #000 50%);
-      pointer-events: none;
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 8mm 8mm;
+      opacity: 0.35;
+      mask-image: linear-gradient(120deg, transparent, #000 40%);
     }
 
-    .hero-copy {
-      z-index: 2;
-      padding: 7mm 0 6mm 9mm;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .brand-en {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 8.5pt;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: #9edce4;
-    }
-
-    .brand-cn {
-      margin-top: 1.2mm;
-      font-size: 11.5pt;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 2mm;
-      font-size: 7.5pt;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #b6e7ee;
-      margin-bottom: 2.2mm;
-    }
-
-    .eyebrow i {
-      width: 6mm;
-      height: 1.4px;
-      background: linear-gradient(90deg, var(--sun), #ffd09a);
-    }
-
-    h1 {
-      font-family: "Noto Serif SC", serif;
-      font-size: 22pt;
-      line-height: 1.18;
-      letter-spacing: 0.05em;
-      font-weight: 700;
-    }
-
-    .model {
-      margin-top: 3mm;
-      display: inline-block;
-      background: linear-gradient(90deg, #ef8332, #f4a45b);
-      color: #fff;
-      font-size: 10pt;
-      font-weight: 700;
-      padding: 1.6mm 3.8mm;
-      letter-spacing: 0.04em;
-      box-shadow: 0 6px 16px rgba(240, 138, 58, 0.35);
-    }
-
-    .lead {
-      margin-top: 3.5mm;
-      max-width: 84mm;
-      font-size: 8.6pt;
-      line-height: 1.5;
-      font-weight: 300;
-      color: #d7f1f5;
-    }
-
-    .hero-visual {
-      z-index: 2;
-      display: grid;
-      place-items: end center;
-      padding: 4mm 4mm 0 0;
-      position: relative;
-    }
-
-    .orb {
+    .blue-curve {
       position: absolute;
-      width: 70mm;
-      height: 70mm;
-      border-radius: 50%;
-      top: 10mm;
-      right: 8mm;
-      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25), transparent 70%);
-      animation: float 7s ease-in-out infinite;
+      left: -2mm;
+      top: 18mm;
+      width: 92mm;
+      height: 118mm;
+      background: #ffffff;
+      border-radius: 0 0 42mm 0;
+      z-index: 2;
     }
 
-    .hero-visual img {
-      width: 88mm;
-      max-height: 90mm;
-      object-fit: contain;
-      filter: drop-shadow(0 12px 22px rgba(0,0,0,0.4));
-      animation: float 7s ease-in-out infinite;
-      position: relative;
-      z-index: 1;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2.5mm); }
-    }
-
-    /* METRICS */
-    .metrics {
-      flex: 0 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: linear-gradient(90deg, #043943, #0a7584 50%, #0d8f9d);
+    /* Vertical title on blue */
+    .vtitle {
+      position: absolute;
+      top: 30mm;
+      right: 6.5mm;
+      z-index: 4;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
       color: #fff;
-    }
-
-    .metric {
-      text-align: center;
-      padding: 3.2mm 2mm;
-      border-right: 1px solid rgba(255,255,255,0.14);
-    }
-
-    .metric:last-child { border-right: 0; }
-    .metric .k {
-      font-size: 6.5pt;
-      letter-spacing: 0.16em;
-      color: #9edce4;
-      margin-bottom: 0.8mm;
-    }
-    .metric .v {
-      font-size: 10pt;
+      font-size: 18pt;
       font-weight: 700;
-    }
-
-    /* MID */
-    .mid {
-      flex: 1 1 auto;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 4mm;
-      padding: 4.5mm 8mm 0;
-      min-height: 0;
-    }
-
-    .sec {
-      display: flex;
-      align-items: center;
-      gap: 2mm;
-      margin-bottom: 2.2mm;
-    }
-
-    .sec::before {
-      content: "";
-      width: 1.8mm;
-      height: 4.8mm;
-      background: linear-gradient(180deg, var(--aqua), var(--deep));
-      border-radius: 1px;
-    }
-
-    .sec h2 {
-      font-family: "Noto Serif SC", serif;
-      font-size: 11.5pt;
-      letter-spacing: 0.06em;
-    }
-
-    .intro {
-      font-size: 8pt;
-      line-height: 1.5;
-      color: var(--soft);
-      margin-bottom: 2.5mm;
-    }
-
-    .features { display: grid; gap: 1.8mm; }
-
-    .feature {
-      display: grid;
-      grid-template-columns: 7mm 1fr;
-      gap: 1.5mm;
-      padding: 2mm 2.5mm;
-      background: linear-gradient(110deg, #fff, #f2fafb);
-      border: 1px solid var(--line);
-      border-left: 2.5px solid var(--sea);
-    }
-
-    .feature .n {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 12pt;
-      font-weight: 700;
-      color: var(--sun);
-      line-height: 1.1;
-    }
-
-    .feature strong {
-      display: block;
-      font-size: 8.6pt;
-      margin-bottom: 0.4mm;
-    }
-
-    .feature span {
-      font-size: 7.4pt;
-      color: var(--soft);
+      letter-spacing: 0.18em;
       line-height: 1.4;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.2);
     }
 
+    .vtitle b {
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+
+    .vtitle span {
+      display: inline;
+      font-size: 18pt;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+
+    /* Photo cluster */
     .photos {
-      display: grid;
-      grid-template-rows: 1fr 1fr;
-      gap: 2.5mm;
-      min-height: 0;
-      height: 100%;
+      position: absolute;
+      top: 26mm;
+      left: 10mm;
+      z-index: 6;
+      width: 128mm;
+      height: 112mm;
     }
 
-    .photo {
-      position: relative;
+    .frame {
+      position: absolute;
+      background: #fff;
+      border-radius: 5mm;
       overflow: hidden;
-      background: #0a141b;
-      border: 1px solid #1b2e39;
-      min-height: 0;
+      box-shadow: 0 14px 34px rgba(15, 50, 100, 0.22);
+      border: 1.2mm solid #fff;
     }
 
-    .photo img {
+    .frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
+      background: #0b1016;
     }
 
-    .photo .cap {
+    .frame.main {
+      width: 78mm;
+      height: 92mm;
+      left: 22mm;
+      top: 4mm;
+      z-index: 3;
+      background: linear-gradient(160deg, #102033, #1a2c3d);
+    }
+
+    .frame.main img {
+      object-fit: contain;
+      padding: 2mm;
+      background: transparent;
+    }
+
+    .frame.side-a {
+      width: 42mm;
+      height: 48mm;
+      left: 0;
+      top: 48mm;
+      z-index: 4;
+      transform: rotate(-3deg);
+    }
+
+    .frame.side-b {
+      width: 40mm;
+      height: 44mm;
+      left: 86mm;
+      top: 58mm;
+      z-index: 4;
+      transform: rotate(4deg);
+      border-color: #e8f1fb;
+    }
+
+    .frame .cap {
       position: absolute;
       left: 0;
+      right: 0;
       bottom: 0;
-      font-size: 6.8pt;
+      padding: 1.4mm 2.5mm;
+      font-size: 6.5pt;
       letter-spacing: 0.1em;
       color: #fff;
-      padding: 1.1mm 2.5mm;
-      background: linear-gradient(90deg, rgba(4,80,92,0.95), rgba(4,80,92,0.45));
+      background: linear-gradient(90deg, rgba(15,58,120,0.92), rgba(15,58,120,0.35));
     }
 
-    /* SPECS */
-    .specs {
-      flex: 0 0 auto;
-      margin: 3.5mm 8mm 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #fff;
-      border: 1px solid var(--line);
-      overflow: hidden;
+    /* Science banner */
+    .banner {
+      position: absolute;
+      top: 140mm;
+      left: 58mm;
+      right: 0;
+      height: 12mm;
+      z-index: 3;
+      background: linear-gradient(90deg, #cfe2f6, #eaf3fb 55%, #ffffff);
+      display: flex;
+      align-items: center;
+      padding-left: 14mm;
+      box-shadow: 0 4px 16px rgba(30, 80, 140, 0.08);
     }
 
-    .specs .col { padding: 2.8mm 3.5mm 3mm; }
-    .specs .col + .col {
-      border-left: 1px solid var(--line);
-      background: linear-gradient(180deg, #f3fbfd, #fff);
+    .banner::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 8mm;
+      background: linear-gradient(180deg, var(--blue-soft), var(--blue));
     }
 
-    .specs h3 {
-      font-size: 9pt;
-      color: var(--deep);
-      letter-spacing: 0.06em;
-      margin-bottom: 1.5mm;
+    .banner span {
+      font-family: "Montserrat", sans-serif;
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: var(--blue-deep);
     }
 
-    table { width: 100%; border-collapse: collapse; }
-
-    th, td {
-      text-align: left;
-      vertical-align: top;
-      padding: 1mm 0;
-      border-bottom: 1px solid #e8eef2;
-      font-size: 7.4pt;
-      line-height: 1.3;
-    }
-
-    tr:last-child th,
-    tr:last-child td { border-bottom: 0; }
-
-    th {
-      width: 32%;
-      color: #667d8f;
-      font-weight: 500;
-      padding-right: 1.5mm;
-    }
-
-    td { font-weight: 600; }
-    td.hl { color: var(--deep); }
-
-    /* BOTTOM */
+    /* Bottom specs area */
     .bottom {
-      flex: 0 0 auto;
-      margin: 3mm 8mm 3mm;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      position: absolute;
+      top: 156mm;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background:
+        linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+      z-index: 2;
+      padding: 8mm 12mm 14mm;
+    }
+
+    .deco {
+      position: absolute;
+      right: 78mm;
+      bottom: 16mm;
+      width: 48mm;
+      height: 48mm;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .deco i {
+      position: absolute;
+      border-radius: 3mm;
+      background: rgba(110, 164, 224, 0.14);
+      border: 1px solid rgba(110, 164, 224, 0.16);
+    }
+
+    .deco i:nth-child(1) { width: 26mm; height: 26mm; left: 0; bottom: 0; }
+    .deco i:nth-child(2) { width: 18mm; height: 18mm; left: 16mm; bottom: 14mm; background: rgba(37, 99, 184, 0.1); }
+    .deco i:nth-child(3) { width: 12mm; height: 12mm; left: 8mm; bottom: 26mm; }
+    .deco i:nth-child(4) { width: 30mm; height: 30mm; left: 18mm; bottom: -4mm; background: rgba(207, 226, 246, 0.4); }
+
+    .params {
+      position: relative;
+      z-index: 2;
+      max-width: 112mm;
+      padding-left: 1mm;
+    }
+
+    .params h2 {
+      font-size: 16pt;
+      font-weight: 700;
+      color: var(--blue-deep);
+      letter-spacing: 0.12em;
+      margin-bottom: 4.5mm;
+      display: flex;
+      align-items: center;
       gap: 3mm;
     }
 
-    .apps {
+    .params h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--blue-soft), transparent);
+      max-width: 40mm;
+    }
+
+    .params ul {
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      gap: 2.4mm;
+    }
+
+    .params li {
+      display: grid;
+      grid-template-columns: 28mm 1fr;
+      gap: 2mm;
+      align-items: baseline;
+      font-size: 9.2pt;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .params li .k {
+      color: var(--blue);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .params li .v {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .params li .v em {
+      font-style: normal;
+      color: var(--blue-deep);
+      font-weight: 700;
+    }
+
+    .highlight-card {
+      position: absolute;
+      right: 10mm;
+      top: 168mm;
+      width: 68mm;
+      z-index: 4;
+      background: linear-gradient(160deg, #134992, #1f66c2 55%, #2f82d8);
+      color: #fff;
+      border-radius: 4.5mm;
+      padding: 5mm 5mm 5.5mm;
+      box-shadow: 0 16px 34px rgba(15, 58, 120, 0.28);
+    }
+
+    .highlight-card .label {
+      font-family: "Montserrat", sans-serif;
+      font-size: 7pt;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #b8d7f7;
+      margin-bottom: 2mm;
+    }
+
+    .highlight-card h3 {
+      font-size: 12pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 3mm;
+      line-height: 1.35;
+    }
+
+    .highlight-card ul {
+      list-style: none;
+      display: grid;
       gap: 2mm;
     }
 
-    .app {
-      padding: 2.2mm 2.4mm;
-      background: linear-gradient(165deg, #fff, #eef8fa);
-      border: 1px solid var(--line);
-      border-top: 2.2px solid var(--aqua);
-    }
-
-    .app h4 {
-      font-size: 8.2pt;
-      margin-bottom: 0.7mm;
-    }
-
-    .app p {
-      font-size: 6.8pt;
-      color: var(--soft);
+    .highlight-card li {
+      font-size: 8pt;
       line-height: 1.4;
+      color: #e7f1fc;
+      padding-left: 3.5mm;
+      position: relative;
+    }
+
+    .highlight-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 2.1mm;
+      width: 1.5mm;
+      height: 1.5mm;
+      border-radius: 50%;
+      background: #8ec5ff;
     }
 
     .contact {
-      background:
-        linear-gradient(135deg, rgba(240,138,58,0.9), rgba(240,138,58,0.15) 30%, transparent 48%),
-        linear-gradient(145deg, #04505c, #0a8796);
-      color: #fff;
-      padding: 2.8mm 3.5mm;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .contact .label {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 8pt;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #b5e6ed;
-      margin-bottom: 1mm;
-    }
-
-    .contact .name {
-      font-size: 10pt;
-      font-weight: 700;
-      margin-bottom: 1mm;
-      letter-spacing: 0.03em;
-    }
-
-    .contact .meta {
-      font-size: 7.2pt;
-      color: #d3eef2;
-      line-height: 1.45;
-    }
-
-    .footer {
-      flex: 0 0 7mm;
-      margin-top: auto;
+      position: absolute;
+      left: 12mm;
+      right: 12mm;
+      bottom: 6mm;
+      z-index: 6;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 8mm;
-      background: #0d1b28;
-      color: #8ea3b4;
-      font-size: 6.5pt;
-      letter-spacing: 0.08em;
+      gap: 4mm;
+      padding-top: 3.5mm;
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(247,251,255,0.2), #f7fbff 35%);
+    }
+
+    .contact .who {
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      color: var(--blue-deep);
+      font-size: 10pt;
+      font-weight: 700;
+    }
+
+    .contact .icon {
+      width: 7mm;
+      height: 7mm;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #3d7fd0, #1a4f9c);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 8pt;
+      flex: 0 0 auto;
+    }
+
+    .contact .sub {
+      font-size: 7.5pt;
+      color: #6d84a0;
+      font-weight: 400;
+      margin-top: 0.8mm;
+    }
+
+    .contact .model {
+      font-family: "Montserrat", sans-serif;
+      font-size: 8pt;
+      letter-spacing: 0.12em;
+      color: var(--blue);
+      font-weight: 700;
     }
 
     .print-btn {
       position: fixed;
       right: 16px;
       bottom: 16px;
-      z-index: 40;
+      z-index: 50;
       border: 0;
-      background: linear-gradient(135deg, #0a7584, #0d8f9d);
+      background: linear-gradient(135deg, #1a4f9c, #2f78d4);
       color: #fff;
       font-family: inherit;
       font-size: 13px;
       padding: 11px 16px;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(10, 117, 132, 0.35);
+      border-radius: 4px;
+      box-shadow: 0 12px 28px rgba(26, 79, 156, 0.35);
     }
 
-    .print-btn:hover { background: linear-gradient(135deg, #04505c, #0a7584); }
+    .print-btn:hover { background: linear-gradient(135deg, #0f3a78, #1a4f9c); }
 
     @media screen and (max-width: 860px) {
-      .stage { padding: 0 0 64px; }
-      .page { width: 100%; height: auto; box-shadow: none; }
-      .hero, .mid, .specs, .bottom, .metrics, .apps { grid-template-columns: 1fr; }
-      .hero { flex-basis: auto; }
-      .hero-copy { padding: 7mm; }
-      .hero-visual { padding: 0 7mm 5mm; place-items: center; }
-      .hero-visual img { width: min(70vw, 280px); }
-      .photos { height: 240px; }
-      .specs .col + .col { border-left: 0; border-top: 1px solid var(--line); }
+      .stage { padding: 0 0 64px; place-items: start center; }
+      .page {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        box-shadow: none;
+        position: relative;
+      }
+      .blue-field, .blue-curve, .vtitle, .photos, .banner, .bottom, .highlight-card, .contact, .topbar {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        width: auto;
+        height: auto;
+        clip-path: none;
+        transform: none;
+      }
+      .blue-field { min-height: 220px; padding: 24px; }
+      .blue-curve { display: none; }
+      .vtitle {
+        writing-mode: horizontal-tb;
+        margin-bottom: 16px;
+        font-size: 24px;
+      }
+      .photos {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 12px;
+        padding: 0 16px 16px;
+        width: auto;
+        height: auto;
+      }
+      .frame, .frame.main, .frame.side-a, .frame.side-b {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 100%;
+        height: 220px;
+        transform: none;
+      }
+      .frame.side-a, .frame.side-b { height: 140px; }
+      .photos { grid-template-columns: 1fr; }
+      .banner { margin: 0 16px; padding-left: 24px; height: 44px; }
+      .bottom { padding: 24px 16px 80px; }
+      .highlight-card { margin: 16px 0 0; width: 100%; }
+      .contact { margin-top: 20px; flex-direction: column; align-items: flex-start; }
+      .topbar { padding: 16px; height: auto; }
     }
 
     @page { size: A4; margin: 0; }
@@ -498,131 +565,89 @@
         width: 210mm;
         height: 297mm;
       }
-      .orb, .hero-visual img { animation: none !important; }
     }
   </style>
 </head>
 <body>
   <div class="stage">
-    <main class="page">
-      <header class="hero">
-        <div class="hero-copy">
-          <div>
-            <div class="brand-en">Kairuijie Intelligent Technology</div>
-            <div class="brand-cn">徐州凯瑞杰智能科技有限公司</div>
-          </div>
-          <div>
-            <div class="eyebrow"><i></i>Gate Opening Sensor</div>
-            <h1>闸门开度传感器<br />恒力自收揽</h1>
-            <div class="model">型号 · KRS型数字闸位计</div>
-            <p class="lead">高精度 4096×4096 绝对值磁编码器，恒力收绳机构，精准输出闸门开度位置信号。</p>
+    <main class="page" aria-label="KRS型数字闸位计宣传页">
+      <header class="topbar">
+        <div class="logo-mark">
+          <div class="logo-badge">KR</div>
+          <div class="logo-text">
+            <div class="cn">徐州凯瑞杰智能科技有限公司</div>
+            <div class="en">Xuzhou Kairuijie Intelligent Technology Co., Ltd.</div>
           </div>
         </div>
-        <div class="hero-visual">
-          <div class="orb" aria-hidden="true"></div>
-          <img src="assets/product-hero.jpg" alt="KRS型数字闸位计" />
-        </div>
+        <div class="top-tag">DIGITAL GATE SENSOR</div>
       </header>
 
-      <div class="metrics">
-        <div class="metric"><div class="k">ENCODER</div><div class="v">4096×4096 磁编</div></div>
-        <div class="metric"><div class="k">RANGE</div><div class="v">量程 8 m</div></div>
-        <div class="metric"><div class="k">RESOLUTION</div><div class="v">分辨率 1 mm</div></div>
-        <div class="metric"><div class="k">INTERFACE</div><div class="v">RS485 · MODBUS</div></div>
+      <div class="blue-field" aria-hidden="true"></div>
+      <div class="blue-curve" aria-hidden="true"></div>
+
+      <div class="vtitle"><b>KRS型</b><span>数字闸位计</span></div>
+
+      <div class="photos">
+        <figure class="frame main">
+          <img src="assets/product-hero.jpg" alt="KRS型数字闸位计整机" />
+        </figure>
+        <figure class="frame side-a">
+          <img src="assets/product-front.jpg" alt="产品正面" />
+          <figcaption class="cap">整机外观</figcaption>
+        </figure>
+        <figure class="frame side-b">
+          <img src="assets/detail-wire.jpg" alt="出绳细节" />
+          <figcaption class="cap">出绳细节</figcaption>
+        </figure>
       </div>
 
-      <section class="mid">
-        <div>
-          <div class="sec"><h2>产品亮点</h2></div>
-          <p class="intro">钢丝绳与闸门直连，启闭位移经测轮同步至磁编码器；恒力弹簧自动收揽，结构紧凑、安装简便，具备掉电记忆能力。</p>
-          <div class="features">
-            <article class="feature">
-              <div class="n">01</div>
-              <div>
-                <strong>高精度绝对值磁编码</strong>
-                <span>4096×4096 绝对值磁编码器，抗振耐污，位置稳定可靠。</span>
-              </div>
-            </article>
-            <article class="feature">
-              <div class="n">02</div>
-              <div>
-                <strong>恒力收绳 · 下出绳</strong>
-                <span>恒力自收揽；下出绳，数值随拉出减小，贴合闸位逻辑。</span>
-              </div>
-            </article>
-            <article class="feature">
-              <div class="n">03</div>
-              <div>
-                <strong>工业通信即接即用</strong>
-                <span>RS485 接口，MODBUS 协议，便捷接入闸控系统。</span>
-              </div>
-            </article>
-          </div>
-        </div>
-        <div class="photos">
-          <figure class="photo">
-            <img src="assets/product-front.jpg" alt="整机外观" />
-            <figcaption class="cap">整机外观</figcaption>
-          </figure>
-          <figure class="photo">
-            <img src="assets/detail-wire.jpg" alt="出绳细节" />
-            <figcaption class="cap">出绳细节</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="specs">
-        <div class="col">
-          <h3>传感与测量</h3>
-          <table>
-            <tr><th>产品型号</th><td class="hl">KRS型数字闸位计</td></tr>
-            <tr><th>编码器</th><td class="hl">4096×4096 绝对值磁编码器</td></tr>
-            <tr><th>收绳方式</th><td class="hl">恒力收绳式（自收揽）</td></tr>
-            <tr><th>出绳方式</th><td class="hl">下出绳（数值拉出减小）</td></tr>
-            <tr><th>检测量程</th><td class="hl">8 m</td></tr>
-            <tr><th>分辨率</th><td class="hl">1 mm</td></tr>
-            <tr><th>系统误差</th><td>≤ ±3 mm + 0.1%FS</td></tr>
-          </table>
-        </div>
-        <div class="col">
-          <h3>电气 · 机械 · 环境</h3>
-          <table>
-            <tr><th>输出信号</th><td class="hl">RS485，MODBUS</td></tr>
-            <tr><th>工作电压</th><td>DC 10 V ～ 30 V</td></tr>
-            <tr><th>工作电流</th><td>&lt; 40 mA</td></tr>
-            <tr><th>防护等级</th><td>IP65</td></tr>
-            <tr><th>环境温度</th><td>-25 ℃ ～ +80 ℃</td></tr>
-            <tr><th>外形尺寸</th><td>280 × 200 × 240 mm</td></tr>
-            <tr><th>钢丝绳</th><td>316L，线径 1.2 mm</td></tr>
-          </table>
-        </div>
-      </section>
+      <div class="banner"><span>SCIENCE AND TECHNOLOGY</span></div>
 
       <section class="bottom">
-        <div class="apps">
-          <article class="app">
-            <h4>水利枢纽</h4>
-            <p>水库、水电站、水文站闸门开度监测。</p>
-          </article>
-          <article class="app">
-            <h4>闸门类型</h4>
-            <p>平板门、弧形门、人字门及门机测量。</p>
-          </article>
-          <article class="app">
-            <h4>工业过程</h4>
-            <p>石油化工等长期位移检测与自动化。</p>
-          </article>
+        <div class="deco" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+        <div class="params">
+          <h2>产品参数</h2>
+          <ul>
+            <li><span class="k">产品型号</span><span class="v"><em>KRS型数字闸位计</em></span></li>
+            <li><span class="k">编码器</span><span class="v"><em>高精度 4096×4096 绝对值磁编码器</em></span></li>
+            <li><span class="k">收绳方式</span><span class="v">恒力收绳式（自收揽）</span></li>
+            <li><span class="k">出绳方式</span><span class="v">下出绳（数值拉出减小）</span></li>
+            <li><span class="k">量程</span><span class="v"><em>5米、7米、10米、15米可选</em></span></li>
+            <li><span class="k">分辨率</span><span class="v">1 mm</span></li>
+            <li><span class="k">系统误差</span><span class="v">≤ ±3 mm + 0.1%FS</span></li>
+            <li><span class="k">输出接口</span><span class="v">RS485，MODBUS 协议</span></li>
+            <li><span class="k">工作电压</span><span class="v">DC 10 V ～ 30 V</span></li>
+            <li><span class="k">工作电流</span><span class="v">&lt; 40 mA</span></li>
+            <li><span class="k">防护等级</span><span class="v">IP65</span></li>
+            <li><span class="k">工作温度</span><span class="v">-25 ℃ ～ +80 ℃</span></li>
+            <li><span class="k">外形尺寸</span><span class="v">280 × 200 × 240 mm</span></li>
+            <li><span class="k">钢丝绳</span><span class="v">316L 多股软钢丝，线径 1.2 mm</span></li>
+          </ul>
         </div>
-        <aside class="contact">
-          <div class="label">Contact</div>
-          <div class="name">徐州凯瑞杰智能科技有限公司</div>
-          <div class="meta">产品型号：KRS型数字闸位计<br />恒力自收揽 · 绝对值磁编码数字闸位计</div>
-        </aside>
       </section>
 
-      <footer class="footer">
-        <span>KRS DIGITAL GATE POSITION SENSOR</span>
-        <span>徐州凯瑞杰智能科技有限公司 · A4 宣传页</span>
+      <aside class="highlight-card">
+        <div class="label">Highlights</div>
+        <h3>恒力自收揽<br />精准测控</h3>
+        <ul>
+          <li>4096×4096 绝对值磁编码</li>
+          <li>下出绳，数值拉出减小</li>
+          <li>量程多规格可选</li>
+          <li>RS485 / MODBUS 即接即用</li>
+          <li>适用于水库电站闸门测控</li>
+        </ul>
+      </aside>
+
+      <footer class="contact">
+        <div class="who">
+          <div class="icon">企</div>
+          <div>
+            <div>徐州凯瑞杰智能科技有限公司</div>
+            <div class="sub">恒力自收揽 · 绝对值磁编码数字闸位计</div>
+          </div>
+        </div>
+        <div class="model">MODEL · KRS</div>
       </footer>
     </main>
   </div>
