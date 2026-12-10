@@ -56,7 +56,7 @@
       z-index: 5;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       padding: 0 10mm;
       background: linear-gradient(180deg, #ffffff 70%, rgba(255,255,255,0.92));
     }
@@ -68,8 +68,8 @@
     }
 
     .logo-badge {
-      width: 11mm;
-      height: 11mm;
+      width: 12mm;
+      height: 12mm;
       border-radius: 2.5mm;
       background: linear-gradient(145deg, #2f78d4, #124a96);
       color: #fff;
@@ -77,13 +77,13 @@
       place-items: center;
       font-family: "Montserrat", sans-serif;
       font-weight: 800;
-      font-size: 8pt;
+      font-size: 10pt;
       letter-spacing: 0.02em;
       box-shadow: 0 4px 12px rgba(18, 74, 150, 0.28);
     }
 
     .logo-text .cn {
-      font-size: 12pt;
+      font-size: 14.5pt;
       font-weight: 700;
       color: var(--blue-deep);
       letter-spacing: 0.04em;
@@ -93,22 +93,10 @@
     .logo-text .en {
       margin-top: 0.8mm;
       font-family: "Montserrat", sans-serif;
-      font-size: 6.5pt;
+      font-size: 7.5pt;
       letter-spacing: 0.08em;
       color: #6d84a0;
       text-transform: uppercase;
-    }
-
-    .top-tag {
-      font-family: "Montserrat", sans-serif;
-      font-size: 7pt;
-      letter-spacing: 0.18em;
-      color: var(--blue);
-      font-weight: 600;
-      border: 1px solid var(--blue-soft);
-      padding: 1.4mm 3mm;
-      border-radius: 20px;
-      background: rgba(235, 243, 251, 0.85);
     }
 
     /* Diagonal blue field */
@@ -151,29 +139,29 @@
     /* Vertical title on blue */
     .vtitle {
       position: absolute;
-      top: 30mm;
-      right: 6.5mm;
+      top: 28mm;
+      right: 5.5mm;
       z-index: 4;
       writing-mode: vertical-rl;
       text-orientation: mixed;
       color: #fff;
-      font-size: 18pt;
+      font-size: 22pt;
       font-weight: 700;
-      letter-spacing: 0.18em;
-      line-height: 1.4;
+      letter-spacing: 0.16em;
+      line-height: 1.35;
       text-shadow: 0 6px 18px rgba(0,0,0,0.2);
     }
 
     .vtitle b {
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
     }
 
     .vtitle span {
       display: inline;
-      font-size: 18pt;
+      font-size: 22pt;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
     }
 
     /* Photo cluster */
@@ -188,19 +176,20 @@
 
     .frame {
       position: absolute;
-      background: #fff;
+      background: transparent;
       border-radius: 5mm;
-      overflow: hidden;
-      box-shadow: 0 14px 34px rgba(15, 50, 100, 0.22);
-      border: 1.2mm solid #fff;
+      overflow: visible;
+      box-shadow: none;
+      border: none;
     }
 
     .frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
-      background: #0b1016;
+      background: transparent;
+      filter: drop-shadow(0 10px 22px rgba(15, 50, 100, 0.28));
     }
 
     .frame.main {
@@ -209,12 +198,12 @@
       left: 22mm;
       top: 4mm;
       z-index: 3;
-      background: linear-gradient(160deg, #102033, #1a2c3d);
+      background: transparent;
     }
 
     .frame.main img {
       object-fit: contain;
-      padding: 2mm;
+      padding: 0;
       background: transparent;
     }
 
@@ -239,14 +228,17 @@
 
     .frame .cap {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 1.4mm 2.5mm;
-      font-size: 6.5pt;
+      left: 50%;
+      bottom: -1mm;
+      transform: translateX(-50%);
+      padding: 1.2mm 3mm;
+      font-size: 8pt;
       letter-spacing: 0.1em;
       color: #fff;
-      background: linear-gradient(90deg, rgba(15,58,120,0.92), rgba(15,58,120,0.35));
+      white-space: nowrap;
+      border-radius: 10px;
+      background: rgba(15,58,120,0.88);
+      box-shadow: 0 4px 10px rgba(15,58,120,0.2);
     }
 
     /* Science banner */
@@ -276,7 +268,7 @@
 
     .banner span {
       font-family: "Montserrat", sans-serif;
-      font-size: 11pt;
+      font-size: 13pt;
       font-weight: 700;
       letter-spacing: 0.28em;
       color: var(--blue-deep);
@@ -292,7 +284,7 @@
       background:
         linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
       z-index: 2;
-      padding: 8mm 12mm 14mm;
+      padding: 7mm 12mm 15mm;
     }
 
     .deco {
@@ -326,11 +318,11 @@
     }
 
     .params h2 {
-      font-size: 16pt;
+      font-size: 18.5pt;
       font-weight: 700;
       color: var(--blue-deep);
       letter-spacing: 0.12em;
-      margin-bottom: 4.5mm;
+      margin-bottom: 4mm;
       display: flex;
       align-items: center;
       gap: 3mm;
@@ -347,16 +339,16 @@
     .params ul {
       list-style: none;
       display: grid;
-      gap: 2.4mm;
+      gap: 1.7mm;
     }
 
     .params li {
       display: grid;
-      grid-template-columns: 28mm 1fr;
+      grid-template-columns: 30mm 1fr;
       gap: 2mm;
       align-items: baseline;
-      font-size: 9.2pt;
-      line-height: 1.45;
+      font-size: 10.5pt;
+      line-height: 1.35;
       color: var(--ink);
     }
 
@@ -380,19 +372,19 @@
     .highlight-card {
       position: absolute;
       right: 10mm;
-      top: 168mm;
+      top: 165mm;
       width: 68mm;
       z-index: 4;
       background: linear-gradient(160deg, #134992, #1f66c2 55%, #2f82d8);
       color: #fff;
       border-radius: 4.5mm;
-      padding: 5mm 5mm 5.5mm;
+      padding: 4.5mm 4.5mm 5mm;
       box-shadow: 0 16px 34px rgba(15, 58, 120, 0.28);
     }
 
     .highlight-card .label {
       font-family: "Montserrat", sans-serif;
-      font-size: 7pt;
+      font-size: 8.5pt;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: #b8d7f7;
@@ -400,7 +392,7 @@
     }
 
     .highlight-card h3 {
-      font-size: 12pt;
+      font-size: 14pt;
       font-weight: 700;
       letter-spacing: 0.04em;
       margin-bottom: 3mm;
@@ -410,11 +402,11 @@
     .highlight-card ul {
       list-style: none;
       display: grid;
-      gap: 2mm;
+      gap: 2.2mm;
     }
 
     .highlight-card li {
-      font-size: 8pt;
+      font-size: 9.5pt;
       line-height: 1.4;
       color: #e7f1fc;
       padding-left: 3.5mm;
@@ -436,15 +428,15 @@
       position: absolute;
       left: 12mm;
       right: 12mm;
-      bottom: 6mm;
+      bottom: 5mm;
       z-index: 6;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 4mm;
-      padding-top: 3.5mm;
+      padding-top: 3mm;
       border-top: 1px solid var(--line);
-      background: linear-gradient(180deg, rgba(247,251,255,0.2), #f7fbff 35%);
+      background: #f7fbff;
     }
 
     .contact .who {
@@ -452,7 +444,7 @@
       align-items: center;
       gap: 2.5mm;
       color: var(--blue-deep);
-      font-size: 10pt;
+      font-size: 12pt;
       font-weight: 700;
     }
 
@@ -469,7 +461,7 @@
     }
 
     .contact .sub {
-      font-size: 7.5pt;
+      font-size: 9pt;
       color: #6d84a0;
       font-weight: 400;
       margin-top: 0.8mm;
@@ -477,7 +469,7 @@
 
     .contact .model {
       font-family: "Montserrat", sans-serif;
-      font-size: 8pt;
+      font-size: 10pt;
       letter-spacing: 0.12em;
       color: var(--blue);
       font-weight: 700;
@@ -579,7 +571,6 @@
             <div class="en">Xuzhou Kairuijie Intelligent Technology Co., Ltd.</div>
           </div>
         </div>
-        <div class="top-tag">DIGITAL GATE SENSOR</div>
       </header>
 
       <div class="blue-field" aria-hidden="true"></div>
@@ -589,14 +580,14 @@
 
       <div class="photos">
         <figure class="frame main">
-          <img src="assets/product-hero.jpg" alt="KRS型数字闸位计整机" />
+          <img src="assets/product-hero.png" alt="KRS型数字闸位计整机" />
         </figure>
         <figure class="frame side-a">
-          <img src="assets/product-front.jpg" alt="产品正面" />
+          <img src="assets/product-front.png" alt="产品正面" />
           <figcaption class="cap">整机外观</figcaption>
         </figure>
         <figure class="frame side-b">
-          <img src="assets/detail-wire.jpg" alt="出绳细节" />
+          <img src="assets/detail-wire.png" alt="出绳细节" />
           <figcaption class="cap">出绳细节</figcaption>
         </figure>
       </div>
